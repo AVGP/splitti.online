@@ -44,6 +44,12 @@ module.exports = {
       action: "guestbook"
     },
     {
+      id: "kofi",
+      title: "Buy me a tea",
+      icon: "/assets/images/icons/tea.svg",
+      url: "https://ko-fi.com/splitti"
+    },
+    {
       id: "computer",
       title: "My Computer",
       icon: "/assets/images/icons/computer.svg",

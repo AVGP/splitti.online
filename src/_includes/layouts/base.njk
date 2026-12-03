@@ -25,7 +25,11 @@
       {% for shortcut in desktop.systemShortcuts %}
       <div class="desktop-icon" 
            id="shortcut-{{ shortcut.id }}" 
-           ondblclick="window.Explorer.openSystemDialog('{{ shortcut.action }}')">
+           {% if shortcut.url %}
+           ondblclick="window.open('{{ shortcut.url }}', '_blank', 'noopener,noreferrer')"
+           {% else %}
+           ondblclick="window.Explorer.openSystemDialog('{{ shortcut.action }}')"
+           {% endif %}>
         <img src="{{ shortcut.icon }}" alt="{{ shortcut.title }}" />
         <span class="icon-title">{{ shortcut.title }}</span>
       </div>
@@ -59,6 +63,10 @@
         <img src="/assets/images/icons/guestbook.svg" alt="" />
         <span>Guestbook</span>
       </div>
+      <a class="start-menu-item" href="https://ko-fi.com/splitti" target="_blank" rel="noopener noreferrer" onclick="window.Taskbar.closeStartMenu();">
+        <img src="/assets/images/icons/tea.svg" alt="" />
+        <span>Buy me a tea</span>
+      </a>
       <div class="start-menu-divider"></div>
       <div class="start-menu-item" onclick="window.Explorer.openSystemDialog('system-info'); window.Taskbar.closeStartMenu();">
         <img src="/assets/images/icons/computer.svg" alt="" />
