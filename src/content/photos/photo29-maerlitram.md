@@ -1,7 +1,7 @@
 ---
 title: Märli Tram
 date: 2001-12-03
-image: /assets/images/photo_maerli_tram.jpg
+image: /assets/images/photo_maerli-tram.jpg
 caption: The famous "Märli Tram" in Zurichs old town
 location: Zürich, Switzerland
 camera: Pixel 10 Pro XL
