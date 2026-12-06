@@ -15,6 +15,11 @@ We got the opportunity to host one more SCL in Zurich and this is always special
 
 ![Me on stage with the slide that still excites the crowd: "Good SEO is good GEO"](/assets/images/diary_sclzrh26.jpg)
 
+## Behind the scenes
+
+What people might not realise is how much work goes into an event like this.
+We need to secure the budget, find a date that should work for most people _and_ is available on our end, book the room, coordinate with facility services, security, catering, event support. Motivate our internal speakers, put together an agenda, make a website, make sure the registration form works, screen registrations, communicate the event as well as the Call for Speakers, screen proposals, put together the main deck, get all slides, rehearse with speakers, send over the guest list to get printed, brief the events team... all that is invisible. It's worth it, but it's a lot of threads running in parallel and a lot of things that can go wrong either in the small details (like a feedback form link not working) or in big ways (like a projector breaking down. Hasn't happened to us yet. _Yet._).
+
 ## The best part: Our community speakers. The worst part: Rejecting proposals
 
 Not only and I'm the event host and MC, I usually run a session and take part in the Q&A panel at the end.
