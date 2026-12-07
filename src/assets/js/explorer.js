@@ -339,13 +339,42 @@ ${item.bodyHtml || item.rawContent}
     }
   }
 
+  shouldAutoMaximize() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const val = params.has("maximise") ? params.get("maximise") : params.get("maximize");
+      if (val === null) return false;
+      const normalized = val.trim().toLowerCase();
+      return normalized === "" || normalized === "1" || normalized === "true";
+    } catch (err) {
+      return false;
+    }
+  }
+
+  applyAutoMaximize() {
+    if (!this.shouldAutoMaximize() || !window.WM) return;
+    const activeId = window.WM.activeWindowId;
+    if (!activeId) return;
+    const win = window.WM.windows.get(activeId);
+    if (win && !win.isMaximized) {
+      window.WM.toggleMaximize(activeId);
+    }
+  }
+
   openFromUrl() {
+    const didOpen = this.resolveRouteFromUrl();
+    if (didOpen) {
+      this.applyAutoMaximize();
+    }
+  }
+
+  resolveRouteFromUrl() {
     const pathname = window.location.pathname;
 
     // 1. Check window.AUTO_OPEN_FOLDER
-    if (window.AUTO_OPEN_FOLDER && ['photos', 'diary', 'documents'].includes(window.AUTO_OPEN_FOLDER)) {
+    if (window.AUTO_OPEN_FOLDER && ['photos', 'diary', 'documents', 'retrospectives', 'games'].includes(window.AUTO_OPEN_FOLDER)) {
       this.openFolder(window.AUTO_OPEN_FOLDER, true);
-      return;
+      return true;
     }
 
     // 2. Check path for folder level routes
@@ -353,46 +382,50 @@ ${item.bodyHtml || item.rawContent}
     if (cleanPath === '/keen') {
       if (window.Keen && typeof window.Keen.open === "function") {
         window.Keen.open(true);
+        return true;
       }
-      return;
+      return false;
     }
     if (cleanPath === '/popbubbles') {
       if (window.PopBubbles && typeof window.PopBubbles.open === "function") {
         window.PopBubbles.open(true);
+        return true;
       }
-      return;
+      return false;
     }
     if (cleanPath === '/doom') {
       if (window.Doom && typeof window.Doom.open === "function") {
         window.Doom.open(true);
+        return true;
       }
-      return;
+      return false;
     }
     if (cleanPath === '/guestbook') {
       if (window.Guestbook && typeof window.Guestbook.open === "function") {
         window.Guestbook.open(true);
+        return true;
       }
-      return;
+      return false;
     }
     if (cleanPath === '/content/photos' || cleanPath === '/photos') {
       this.openFolder('photos', true);
-      return;
+      return true;
     }
     if (cleanPath === '/content/diary' || cleanPath === '/diary') {
       this.openFolder('diary', true);
-      return;
+      return true;
     }
     if (cleanPath === '/content/documents' || cleanPath === '/documents') {
       this.openFolder('documents', true);
-      return;
+      return true;
     }
     if (cleanPath === '/content/retrospectives' || cleanPath === '/retrospectives') {
       this.openFolder('retrospectives', true);
-      return;
+      return true;
     }
     if (cleanPath === '/content/games' || cleanPath === '/games') {
       this.openFolder('games', true);
-      return;
+      return true;
     }
 
     // 3. Search collections for item match by url or slug
@@ -426,10 +459,10 @@ ${item.bodyHtml || item.rawContent}
     if (foundCollection && foundIndex !== -1) {
       this.openFolder(foundCollection, true);
       this.openFile(foundCollection, foundIndex, true);
-    } else {
-      // Default initial view: open My Documents folder
-     //this.openFolder('documents', true);
+      return true;
     }
+
+    return false;
   }
 }
 
