@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Commander Keen - Chocolate Keen</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000000;
+      font-family: "MS Sans Serif", "Tahoma", Arial, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    #stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #000000;
+    }
+
+    #canvas {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #000000;
+      border: 0 none;
+      outline: none;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    #loading-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: #000000;
+      color: #c0c0c0;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      z-index: 10;
+      padding: 16px;
+      text-align: center;
+    }
+
+    #loading-overlay.hidden {
+      display: none;
+    }
+
+    .loading-title {
+      color: #ffff55;
+      font-weight: bold;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    .loading-bar-frame {
+      width: 240px;
+      max-width: 80%;
+      height: 16px;
+      border: 2px solid #808080;
+      background-color: #111111;
+      padding: 2px;
+    }
+
+    #loading-bar-fill {
+      width: 0%;
+      height: 100%;
+      background-color: #00aa00;
+      transition: width 0.1s linear;
+    }
+
+    #loading-status {
+      color: #aaaaaa;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="loading-overlay">
+      <div class="loading-title">COMMANDER KEEN: MAROONED ON MARS</div>
+      <div class="loading-bar-frame">
+        <div id="loading-bar-fill"></div>
+      </div>
+      <div id="loading-status">Loading Chocolate Keen WASM...</div>
+    </div>
+    <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="0"></canvas>
+  </div>
+
+  <script>
+    (function () {
+      var overlay = document.getElementById("loading-overlay");
+      var barFill = document.getElementById("loading-bar-fill");
+      var statusEl = document.getElementById("loading-status");
+      var canvas = document.getElementById("canvas");
+      var gameReady = false;
+
+      function notifyParent(text, ready) {
+        if (window.parent && window.parent !== window) {
+          try {
+            window.parent.postMessage(
+              { type: "keen-status", text: text, ready: Boolean(ready) },
+              window.location.origin
+            );
+          } catch (e) {
+            // ignore cross-origin or detached errors
+          }
+        }
+      }
+
+      function focusGame() {
+        try {
+          window.focus();
+          canvas.focus({ preventScroll: true });
+        } catch (e) {
+          canvas.focus();
+        }
+      }
+
+      function markReady() {
+        if (gameReady) return;
+        gameReady = true;
+        overlay.classList.add("hidden");
+        notifyParent("Running - Click game to focus (Arrows: Move, Ctrl: Jump, Alt: Pogo)", true);
+        focusGame();
+      }
+
+      canvas.addEventListener("webglcontextlost", function (e) {
+        e.preventDefault();
+        notifyParent("WebGL context lost - click Restart", false);
+      }, false);
+
+      canvas.addEventListener("mousedown", function () {
+        focusGame();
+        if (window.parent && window.parent !== window) {
+          try {
+            window.parent.postMessage({ type: "keen-activated" }, window.location.origin);
+          } catch (e) {}
+        }
+      });
+
+      window.addEventListener("keydown", function (e) {
+        if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", " "].indexOf(e.key) !== -1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      window.addEventListener("message", function (event) {
+        if (event.origin !== window.location.origin || !event.data) return;
+        if (event.data.type === "keen-focus") {
+          focusGame();
+        } else if (event.data.type === "keen-fullscreen") {
+          if (canvas.requestFullscreen) {
+            canvas.requestFullscreen().catch(function () {});
+          } else if (window.Module && typeof window.Module.requestFullscreen === "function") {
+            window.Module.requestFullscreen(false, false);
+          }
+        }
+      });
+
+      var setStatus = function (text) {
+        if (!setStatus.last) setStatus.last = { time: Date.now(), text: "" };
+        if (text === setStatus.last.text) return;
+        var m = text.match(/([^(]+)\((\d+(\.\d+)?)\/(\d+)\)/);
+        var now = Date.now();
+        if (m && now - setStatus.last.time < 30) return;
+        setStatus.last.time = now;
+        setStatus.last.text = text;
+
+        if (m) {
+          var loaded = parseFloat(m[2]);
+          var total = parseFloat(m[4]);
+          var pct = total > 0 ? Math.min(100, Math.round((loaded / total) * 100)) : 0;
+          barFill.style.width = pct + "%";
+          var cleanLabel = m[1].trim() + " (" + pct + "%)";
+          statusEl.textContent = cleanLabel;
+          notifyParent(cleanLabel, false);
+        } else if (!text || text === "All downloads complete.") {
+          barFill.style.width = "100%";
+          statusEl.textContent = "Starting Commander Keen...";
+          setTimeout(markReady, 150);
+        } else {
+          statusEl.textContent = text;
+          notifyParent(text, false);
+        }
+      };
+
+      window.Module = {
+        canvas: canvas,
+        setStatus: setStatus,
+        totalDependencies: 0,
+        print: function () {},
+        printErr: function (text) {
+          console.warn("[Chocolate Keen]", text);
+        },
+        onRuntimeInitialized: function () {
+          setTimeout(markReady, 100);
+        },
+        monitorRunDependencies: function (left) {
+          this.totalDependencies = Math.max(this.totalDependencies, left);
+          setStatus(
+            left
+              ? "Preparing... (" + (this.totalDependencies - left) + "/" + this.totalDependencies + ")"
+              : "All downloads complete."
+          );
+        }
+      };
+
+      setStatus("Downloading...");
+
+      window.onerror = function () {
+        statusEl.textContent = "Error loading Chocolate Keen. Try Restart.";
+        notifyParent("Error loading game", false);
+      };
+    })();
+  </script>
+  <script async type="text/javascript" src="chocolate-keen.js"></script>
+</body>
+</html>

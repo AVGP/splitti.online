@@ -3,6 +3,7 @@ const { feedPlugin } = require("@11ty/eleventy-plugin-rss");
 module.exports = function(eleventyConfig) {
   // Passthrough static assets
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  eleventyConfig.ignores.add("src/assets/**/*.html");
 
   // Add Date filter
   eleventyConfig.addFilter("formatDate", function(dateObj) {
@@ -25,6 +26,20 @@ module.exports = function(eleventyConfig) {
   // Safe JSON filter for hydration
   eleventyConfig.addFilter("jsonify", function(obj) {
     return JSON.stringify(obj || {});
+  });
+
+  // Extract first image URL (frontmatter `image` or first <img> in rendered HTML) as an absolute URL for Open Graph
+  eleventyConfig.addFilter("ogImage", function(frontmatterImage, contentHtml) {
+    let imgSrc = frontmatterImage;
+    if (!imgSrc && typeof contentHtml === "string") {
+      const match = contentHtml.match(/<img[^>]+src=["']([^"']+)["']/i);
+      if (match && match[1]) {
+        imgSrc = match[1];
+      }
+    }
+    if (!imgSrc) return "";
+    if (/^https?:\/\//i.test(imgSrc)) return imgSrc;
+    return `https://splitti.online${imgSrc.startsWith("/") ? "" : "/"}${imgSrc}`;
   });
 
   // Photos Collection

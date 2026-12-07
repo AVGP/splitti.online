@@ -255,6 +255,18 @@ ${item.bodyHtml || item.rawContent}
   }
 
   openSystemDialog(type) {
+    if (type === "keen") {
+      if (window.Keen && typeof window.Keen.open === "function") {
+        window.Keen.open();
+      }
+      return;
+    }
+    if (type === "popbubbles") {
+      if (window.PopBubbles && typeof window.PopBubbles.open === "function") {
+        window.PopBubbles.open();
+      }
+      return;
+    }
     if (type === "guestbook") {
       if (window.Guestbook && typeof window.Guestbook.open === "function") {
         window.Guestbook.open();
@@ -327,6 +339,18 @@ ${item.bodyHtml || item.rawContent}
 
     // 2. Check path for folder level routes
     const cleanPath = pathname.replace(/\/+$/, '');
+    if (cleanPath === '/keen') {
+      if (window.Keen && typeof window.Keen.open === "function") {
+        window.Keen.open(true);
+      }
+      return;
+    }
+    if (cleanPath === '/popbubbles') {
+      if (window.PopBubbles && typeof window.PopBubbles.open === "function") {
+        window.PopBubbles.open(true);
+      }
+      return;
+    }
     if (cleanPath === '/guestbook') {
       if (window.Guestbook && typeof window.Guestbook.open === "function") {
         window.Guestbook.open(true);

@@ -1,10 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  {% set siteName = "Splitti OS 98 Desktop" %}
+  {% set cleanTitle = title | replace(" - Splitti OS 98", "") if title else "" %}
+  {% set pageTitle = (cleanTitle + " - " + siteName) if (cleanTitle and cleanTitle != siteName) else siteName %}
+  {% set pageDescription = description or caption or "A retro Splitti OS 98 desktop environment built with Eleventy (11ty) and Markdown." %}
+  {% set pageUrl = "https://splitti.online" + (page.url or "/") %}
+  {% set resolvedOgImage = image | ogImage(content) %}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="A retro Splitti OS 98 desktop environment built with Eleventy (11ty) and Markdown.">
-  <title>Splitti OS 98 Desktop{% if title and title != "Splitti OS 98 Desktop" %} - {{ title }}{% endif %}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <title>{{ pageTitle }}</title>
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:site_name" content="{{ siteName }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:type" content="{% if page.url and page.url != '/' and (tags or image) %}article{% else %}website{% endif %}">
+  <meta property="og:url" content="{{ pageUrl }}">
+  {% if resolvedOgImage %}
+  <meta property="og:image" content="{{ resolvedOgImage }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ resolvedOgImage }}">
+  {% else %}
+  <meta name="twitter:card" content="summary">
+  {% endif %}
+  <meta name="twitter:title" content="{{ pageTitle }}">
+  <meta name="twitter:description" content="{{ pageDescription }}">
   <link rel="stylesheet" href="/assets/styles/win98.css">
   <link rel="stylesheet" href="/assets/styles/desktop.css">
 </head>
@@ -62,6 +82,21 @@
       <div class="start-menu-item" onclick="window.Explorer.openSystemDialog('guestbook'); window.Taskbar.closeStartMenu();">
         <img src="/assets/images/icons/guestbook.svg" alt="" />
         <span>Guestbook</span>
+      </div>
+      <div class="start-menu-item start-menu-has-submenu" id="start-menu-games">
+        <img src="/assets/images/icons/folder.svg" alt="" />
+        <span>Games</span>
+        <span class="start-menu-arrow" aria-hidden="true">▸</span>
+        <div class="start-submenu win-outset">
+          <div class="start-menu-item" onclick="event.stopPropagation(); window.Explorer.openSystemDialog('keen'); window.Taskbar.closeStartMenu();">
+            <img src="/assets/images/icons/keen.svg" alt="" />
+            <span>Commander Keen</span>
+          </div>
+          <div class="start-menu-item" onclick="event.stopPropagation(); window.Explorer.openSystemDialog('popbubbles'); window.Taskbar.closeStartMenu();">
+            <img src="/assets/images/icons/popbubbles.svg" alt="" />
+            <span>Pop Bubbles</span>
+          </div>
+        </div>
       </div>
       <a class="start-menu-item" href="https://ko-fi.com/splitti" target="_blank" rel="noopener noreferrer" onclick="window.Taskbar.closeStartMenu();">
         <img src="/assets/images/icons/tea.svg" alt="" />
@@ -233,5 +268,7 @@
   <script src="/assets/js/taskbar.js"></script>
   <script src="/assets/js/explorer.js"></script>
   <script src="/assets/js/guestbook.js"></script>
+  <script src="/assets/js/keen.js"></script>
+  <script src="/assets/js/popbubbles.js"></script>
 </body>
 </html>

@@ -38,6 +38,18 @@ module.exports = {
   ],
   systemShortcuts: [
     {
+      id: "keen",
+      title: "Commander Keen",
+      icon: "/assets/images/icons/keen.svg",
+      action: "keen"
+    },
+    {
+      id: "popbubbles",
+      title: "Pop Bubbles",
+      icon: "/assets/images/icons/popbubbles.svg",
+      action: "popbubbles"
+    },
+    {
       id: "guestbook",
       title: "Guestbook",
       icon: "/assets/images/icons/guestbook.svg",

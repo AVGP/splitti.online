@@ -535,3 +535,140 @@
   }
 }
 
+/* Prevent embedded iframes from swallowing pointer events while dragging windows */
+body.wm-dragging iframe {
+  pointer-events: none;
+}
+
+/* Commander Keen (Chocolate Keen) App */
+.keen-app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--win-bg);
+}
+
+.keen-toolbar {
+  justify-content: flex-start;
+}
+
+.keen-toolbar-credit {
+  margin-left: auto;
+  font-size: 11px;
+  color: #000080;
+  text-decoration: underline;
+  padding-right: 4px;
+  white-space: nowrap;
+}
+
+.keen-toolbar-credit:hover {
+  color: #0000ff;
+}
+
+.keen-controls-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 4px 8px;
+  background-color: #ffffe1;
+  border-bottom: 1px solid var(--win-shadow-dark);
+  font-size: 11px;
+  color: #111111;
+}
+
+.keen-controls-panel.keen-controls-hidden {
+  display: none;
+}
+
+.keen-controls-panel strong {
+  color: #000080;
+}
+
+.keen-stage {
+  flex: 1;
+  margin: 2px;
+  background-color: #000000;
+  overflow: hidden;
+  display: flex;
+}
+
+.keen-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background-color: #000000;
+}
+
+.keen-episode-cell {
+  width: 155px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .keen-toolbar-credit,
+  .keen-episode-cell {
+    display: none;
+  }
+}
+
+/* Pop Bubbles App */
+.popbubbles-app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--win-bg);
+}
+
+.popbubbles-toolbar {
+  justify-content: flex-start;
+}
+
+.popbubbles-ext-btn {
+  text-decoration: none;
+  color: inherit;
+}
+
+.popbubbles-toolbar-host {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--win-shadow-dark);
+  padding-right: 4px;
+  white-space: nowrap;
+}
+
+.popbubbles-stage {
+  flex: 1;
+  margin: 2px;
+  background-color: #fff8f3;
+  overflow: hidden;
+  display: flex;
+}
+
+.popbubbles-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background-color: #fff8f3;
+}
+
+.popbubbles-host-cell {
+  width: 110px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .popbubbles-toolbar-host,
+  .popbubbles-host-cell {
+    display: none;
+  }
+}
+
+
+

@@ -201,6 +201,7 @@ class WindowManager {
     if (!win || win.isMaximized) return;
 
     this.bringToFront(id);
+    document.body.classList.add("wm-dragging");
     this.dragState = {
       id,
       startX: e.clientX,
@@ -225,6 +226,7 @@ class WindowManager {
 
   endDrag() {
     this.dragState = null;
+    document.body.classList.remove("wm-dragging");
   }
 }
 

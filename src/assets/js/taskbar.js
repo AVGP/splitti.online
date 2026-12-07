@@ -85,6 +85,19 @@ class TaskbarController {
       }
     });
 
+    this.startMenu.querySelectorAll(".start-menu-has-submenu").forEach((item) => {
+      item.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const wasOpen = item.classList.contains("submenu-open");
+        this.startMenu.querySelectorAll(".start-menu-has-submenu").forEach((el) => {
+          el.classList.remove("submenu-open");
+        });
+        if (!wasOpen) {
+          item.classList.add("submenu-open");
+        }
+      });
+    });
+
     document.addEventListener("click", (e) => {
       if (!this.startMenu.contains(e.target) && e.target !== this.startBtn) {
         this.closeStartMenu();
@@ -100,6 +113,9 @@ class TaskbarController {
   closeStartMenu() {
     this.startMenu.classList.remove("open");
     this.startBtn.classList.remove("active");
+    this.startMenu.querySelectorAll(".start-menu-has-submenu").forEach((el) => {
+      el.classList.remove("submenu-open");
+    });
   }
 
   /* Taskbar Window Button Management */

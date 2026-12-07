@@ -93,7 +93,7 @@ html, body {
 }
 
 .desktop-icon {
-  width: 75px;
+  width: 82px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -482,6 +482,45 @@ html, body {
   color: var(--win-selected-text);
 }
 
+.start-menu-has-submenu {
+  position: relative;
+}
+
+.start-menu-has-submenu.submenu-open {
+  background-color: var(--win-selected);
+  color: var(--win-selected-text);
+}
+
+.start-menu-arrow {
+  margin-left: auto;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.start-submenu {
+  position: absolute;
+  left: calc(100% - 2px);
+  top: -2px;
+  min-width: 175px;
+  background-color: var(--win-bg);
+  color: var(--win-text);
+  display: none;
+  flex-direction: column;
+  padding: 2px;
+  z-index: 10001;
+  box-shadow:
+    inset 1px 1px var(--win-light),
+    inset -1px -1px var(--win-shadow-darkest),
+    inset 2px 2px var(--win-shadow-light),
+    inset -2px -2px var(--win-shadow-dark),
+    3px 3px 10px rgba(0,0,0,0.4);
+}
+
+.start-menu-has-submenu:hover > .start-submenu,
+.start-menu-has-submenu.submenu-open > .start-submenu {
+  display: flex;
+}
+
 .start-menu-item img {
   width: 20px;
   height: 20px;
@@ -563,5 +602,11 @@ html, body {
 
   #start-menu {
     width: 240px;
+  }
+
+  .start-submenu {
+    left: 16px;
+    top: 100%;
+    min-width: 200px;
   }
 }
