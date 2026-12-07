@@ -111,8 +111,8 @@ async function main() {
   if(process.argv.length < 3) {
     console.log('Usage: node dither_chunky_single.js <image file>');
     process.exit(1);
-  }
-  const filePath = path.join(__dirname, process.argv[2]);
+  }0
+  const filePath = process.argv[2][0] === '/' ? process.argv[2] : path.join(__dirname, process.argv[2]);
   await ditherImageChunky(filePath);
 
   console.log(`Image ${path.basename(filePath)} successfully converted to chunky 90s 8-bit dithered versions!`);
