@@ -96,6 +96,10 @@
             <img src="/assets/images/icons/popbubbles.svg" alt="" />
             <span>Pop Bubbles</span>
           </div>
+          <div class="start-menu-item" onclick="event.stopPropagation(); window.Explorer.openSystemDialog('doom'); window.Taskbar.closeStartMenu();">
+            <img src="/assets/images/icons/doom.svg" alt="" />
+            <span>DOOM</span>
+          </div>
         </div>
       </div>
       <a class="start-menu-item" href="https://ko-fi.com/splitti" target="_blank" rel="noopener noreferrer" onclick="window.Taskbar.closeStartMenu();">
@@ -204,7 +208,8 @@
           bodyHtml: {{ item.templateContent | jsonify | safe }}
         }{% if not loop.last %},{% endif %}
         {% endfor %}
-      ]
+      ],
+      games: {{ desktop.games | jsonify | safe }}
     };
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -270,5 +275,6 @@
   <script src="/assets/js/guestbook.js"></script>
   <script src="/assets/js/keen.js"></script>
   <script src="/assets/js/popbubbles.js"></script>
+  <script src="/assets/js/doom.js"></script>
 </body>
 </html>

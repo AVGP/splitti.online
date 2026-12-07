@@ -25,7 +25,7 @@ class ExplorerApp {
     if (!folderMeta) return;
 
     if (!skipHistory) {
-      this.updateUrlPath(`/content/${folderId}/`);
+      this.updateUrlPath(folderId === 'games' ? '/games/' : `/content/${folderId}/`);
     }
 
     const items = this.data[folderMeta.collection] || [];
@@ -126,6 +126,11 @@ class ExplorerApp {
     const items = this.data[folderId] || [];
     const item = items[index];
     if (!item) return;
+
+    if (item.action) {
+      this.openSystemDialog(item.action);
+      return;
+    }
 
     if (item.url && !skipHistory) {
       this.updateUrlPath(item.url);
@@ -267,6 +272,12 @@ ${item.bodyHtml || item.rawContent}
       }
       return;
     }
+    if (type === "doom") {
+      if (window.Doom && typeof window.Doom.open === "function") {
+        window.Doom.open();
+      }
+      return;
+    }
     if (type === "guestbook") {
       if (window.Guestbook && typeof window.Guestbook.open === "function") {
         window.Guestbook.open();
@@ -351,6 +362,12 @@ ${item.bodyHtml || item.rawContent}
       }
       return;
     }
+    if (cleanPath === '/doom') {
+      if (window.Doom && typeof window.Doom.open === "function") {
+        window.Doom.open(true);
+      }
+      return;
+    }
     if (cleanPath === '/guestbook') {
       if (window.Guestbook && typeof window.Guestbook.open === "function") {
         window.Guestbook.open(true);
@@ -371,6 +388,10 @@ ${item.bodyHtml || item.rawContent}
     }
     if (cleanPath === '/content/retrospectives' || cleanPath === '/retrospectives') {
       this.openFolder('retrospectives', true);
+      return;
+    }
+    if (cleanPath === '/content/games' || cleanPath === '/games') {
+      this.openFolder('games', true);
       return;
     }
 

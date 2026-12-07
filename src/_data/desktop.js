@@ -34,21 +34,40 @@ module.exports = {
       collection: "documents",
       type: "documents",
       windowTitle: "C:\\My Documents"
+    },
+    {
+      id: "games",
+      title: "Games",
+      icon: "/assets/images/icons/folder.svg",
+      collection: "games",
+      type: "games",
+      windowTitle: "C:\\Games"
     }
   ],
-  systemShortcuts: [
+  games: [
     {
       id: "keen",
       title: "Commander Keen",
       icon: "/assets/images/icons/keen.svg",
-      action: "keen"
+      action: "keen",
+      url: "/keen"
     },
     {
       id: "popbubbles",
       title: "Pop Bubbles",
       icon: "/assets/images/icons/popbubbles.svg",
-      action: "popbubbles"
+      action: "popbubbles",
+      url: "/popbubbles"
     },
+    {
+      id: "doom",
+      title: "DOOM",
+      icon: "/assets/images/icons/doom.svg",
+      action: "doom",
+      url: "/doom"
+    }
+  ],
+  systemShortcuts: [
     {
       id: "guestbook",
       title: "Guestbook",
