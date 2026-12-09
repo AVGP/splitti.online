@@ -14,7 +14,11 @@ icon: /assets/images/icons/file-text.svg
 1. Live Laugh Blog
    [https://livelaugh.blog/](https://livelaugh.blog/)
    Jenn Schiffer's fantastic blog
-   
+
+2. Synthwave City
+  [https://highsierralabs.github.io/Synthwave_City](https://highsierralabs.github.io/Synthwave_City/) 
+  A great interactive journey into the vaporwave. 
+  
 3. XKCD
    [https://xkcd.com](https://xkcd.com)
    A web comic for everything :D
