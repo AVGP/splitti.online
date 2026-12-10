@@ -725,6 +725,32 @@ body.wm-dragging iframe {
   }
 }
 
+/* Windows 98 3D Pipes Screensaver Overlay */
+.win98-screensaver-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000000;
+  z-index: 999999;
+  display: none;
+  cursor: none;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.win98-screensaver-overlay.active {
+  display: block;
+}
+
+.win98-screensaver-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: auto;
+}
+
+
 
 
 
