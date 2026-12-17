@@ -120,6 +120,8 @@ I wanted to be somewhere where I can have actual impact and to be in an environm
 
 Well, if you want to do one of the following, please reach out:
 
+- look for someone to help you bring your product to developers
+- want help with explaining technical concepts to non-technical and technical people alike
 - find an experienced speaker on Web, Technology or stuff you heard me speak passionately about
 - get an experienced MC for your conference to help make speakers feel welcome and keep the audience engaged throughout your event
 - level up your public stage presence and/or become a speaker
