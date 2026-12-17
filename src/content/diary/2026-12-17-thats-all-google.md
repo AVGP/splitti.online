@@ -135,5 +135,7 @@ Well, this blog here, my [bluesky account](https://bsky.app/profile/splitti.onli
 
 If you're a truly cool person, you can of course [write into the guestbook](/guestbook).
 
+Ah, and if my work at Google has helped you or touched you in any way, feel free to let me know. I'm happy to hear from you, I'm genuinely curious which corners of the world and the internet my work has reached!
+
 Either way, looking forward to what's next, so long and thanks for all the fish,
 Martin
