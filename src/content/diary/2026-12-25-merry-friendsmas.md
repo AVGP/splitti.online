@@ -1,5 +1,5 @@
 ---
-title: 2026-12-25 - That's all, Google
+title: 2026-12-25 - Merry friendsmas!
 date: 2026-12-25
 mood: Settled
 weather: Overcast 6°C
