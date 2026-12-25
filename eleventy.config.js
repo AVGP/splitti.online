@@ -76,8 +76,8 @@ module.exports = function(eleventyConfig) {
     type: "rss", // or "rss", "json"
     outputPath: "/feed.xml",
     collection: {
-      name: "diary", // iterate over `collections.posts`
-      limit: 10,     // 0 means no limit
+      name: "diary", // iterate over the diary
+      limit: 0,     // 0 means no limit
       sort: "auto",  // or "descending", "ascending"
     },
     metadata: {
