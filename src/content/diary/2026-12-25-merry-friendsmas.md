@@ -31,7 +31,7 @@ But they didn't - and that makes me very happy. I'm happy to have meet and conti
 
 Also, I'm over the moon with the [guestbook messages](/guestbook/) you left me - keep 'em coming <3
 
-I'm _super excited_ to be joining [Jens]() in kicking things off at the [AT Proto Zürich](https://atproto-zueri.ch/) community in February. I mean, it's obvious that [I'm excited about the ATmosphere](https://geekonaut.de/blog/2026/launch-into-the-atmosphere/).
+I'm _super excited_ to be joining [Jens](https://bsky.app/profile/jensroemer.com) in kicking things off at the [AT Proto Zürich](https://atproto-zueri.ch/) community in February. I mean, it's obvious that [I'm excited about the ATmosphere](https://geekonaut.de/blog/2026/launch-into-the-atmosphere/).
 
 ## Next chapter? Oh no, not that.
 
