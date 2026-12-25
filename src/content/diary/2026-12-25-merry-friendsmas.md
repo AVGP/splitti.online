@@ -46,6 +46,8 @@ I do have a company that will get my full attention in April, but until then: My
 
 ## Friendmas? Friendsmas? Whatever, a great time with close friends
 
+![Merry Friendsmas!](/assets/images/diary_merry-friendsmas-tree.jpg)
+
 For Christmas eve, we spent the evening at a nice place with ~~very close friends~~ family.
 I think the cool people call it "Friendmas" or "Friendsmas" or something? idk.
 
